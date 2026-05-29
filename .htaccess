@@ -1,0 +1,19 @@
+# ── BeautyVerify.ke Security Rules ──────────────────────────
+# Block direct browser access to developer/config scripts
+
+<FilesMatch "^(create_admin|signup)\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Block access to the old login.php if it still exists
+<FilesMatch "^login\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Block config directory from direct access
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^config/ - [F,L]
+</IfModule>
